@@ -1,0 +1,7 @@
+[project]
+name = "long-tail-scanner"
+version = "1.0.0"
+description = "Paper-mode long-tail token risk scanner (HACK-BLACKSITE)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []

@@ -1,6 +1,6 @@
-# API adapter — offline mapping built & tested; fetch NOT connected
+# API adapter + live fetch — built & tested fail-closed (2026-12-13: 17/17)
 
-Re-verificado hoy 2026-12-12: **11/11 tests OK** (8 scanner/CLI + 3 adapter),
+Re-verificado 2026-12-13: **17/17 tests OK** (8 scanner/CLI + 3 adapter + 6 live mock),
 demo exit 0. No API key exists in this package and no network calls are made.
 
 ## What exists now (`src/adapter.py`, tested in `tests/test_adapter.py`)
@@ -17,8 +17,10 @@ demo exit 0. No API key exists in this package and no network calls are made.
    provider docs with the key before writing the fetch function.
 2. Solana RPC endpoint of José → env `SOLANA_RPC_URL` outside repo; holder
    list + mint age feed `top10_holder_pct` / `age_days`.
-3. Only then add the fetch step (stdlib `urllib`) calling the adapter above;
-   scanner core unchanged. Re-run tests + one live token before claiming
-   "live data".
+3. DONE 2026-12-13: fetch step implemented in `src/live.py` (stdlib urllib,
+   `x-cg-demo-api-key` header, timeout, HTTP/empty-payload fail-closed,
+   6 mock tests in tests/test_live.py). Still required before claiming
+   "live data": run it once with the owner key + real enrichment and
+   capture the output.
 4. Superteam submission: José Google sign-in on the platform; paste
    ENTREGA.md text + repo/video URLs only once they really exist.

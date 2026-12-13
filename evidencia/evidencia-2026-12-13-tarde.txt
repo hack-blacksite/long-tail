@@ -1,0 +1,5 @@
+Long Tail verificacion 2026-12-13 tarde
+unittest: 17/17 OK (8 scanner/CLI + 3 adapter + 6 live mock)
+demo papel exit 0: ALPHA 100 HEALTHY, CHARLIE 12 HIGH_RISK 4 alertas
+live sin clave: exit 2 fail-closed, sin llamada de red
+live con clave del dueno + enrichment: pendiente corrida real, no afirmar datos en vivo

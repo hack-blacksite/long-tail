@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Tail Scanner — HACK-BLACKSITE</title>
+<style>body{font-family:system-ui;background:#04102b;color:#eaf4ff;margin:0;padding:32px}h1{margin:0}.sub{color:#35c4ff}table{border-collapse:collapse;margin-top:20px;width:100%;max-width:820px}td,th{border:1px solid #2f6bff;padding:10px;text-align:left}.HEALTHY{color:#4ade80}.WATCH{color:#facc15}.HIGH_RISK{color:#f87171}button{background:#2f6bff;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}</style></head>
+<body><h1>Long Tail Scanner</h1><p class="sub">HACK-BLACKSITE · paper mode · sample data · no trades · no keys</p>
+<button onclick="run()">Scan now</button><div id="out"></div>
+<script>
+const tokens=[{symbol:'ALPHA',liquidity_usd:900000,volume_24h_usd:500000,age_days:500,top10_holder_pct:18,volatility_7d_pct:10},{symbol:'DELTA',liquidity_usd:150000,volume_24h_usd:40000,age_days:120,top10_holder_pct:35,volatility_7d_pct:25},{symbol:'BRAVO',liquidity_usd:30000,volume_24h_usd:3000,age_days:30,top10_holder_pct:55,volatility_7d_pct:50},{symbol:'CHARLIE',liquidity_usd:5000,volume_24h_usd:200,age_days:3,top10_holder_pct:82,volatility_7d_pct:120}];
+function score(t){let s=0;s+=t.liquidity_usd>=500000?30:t.liquidity_usd>=100000?22:t.liquidity_usd>=20000?12:3;const r=t.volume_24h_usd/t.liquidity_usd;s+=r>=.4?25:r>=.15?17:r>=.03?8:2;s+=t.age_days>=365?20:t.age_days>=90?14:t.age_days>=14?7:1;s+=t.top10_holder_pct<=25?15:t.top10_holder_pct<=45?10:t.top10_holder_pct<=65?4:0;s+=t.volatility_7d_pct<=15?10:t.volatility_7d_pct<=35?6:t.volatility_7d_pct<=70?2:0;return s}
+function run(){const rows=tokens.map(t=>{const sc=score(t);const cls=sc>=70?'HEALTHY':sc>=40?'WATCH':'HIGH_RISK';const a=[];if(t.liquidity_usd<20000)a.push('low_liquidity');if(t.top10_holder_pct>65)a.push('holder_concentration');if(t.age_days<14)a.push('very_new_token');if(t.volatility_7d_pct>70)a.push('extreme_volatility');return{symbol:t.symbol,sc,cls,a}}).sort((x,y)=>y.sc-x.sc);
+document.getElementById('out').innerHTML='<table><tr><th>Symbol</th><th>Score</th><th>Class</th><th>Alerts</th></tr>'+rows.map(r=>`<tr><td>${r.symbol}</td><td>${r.sc}</td><td class="${r.cls}">${r.cls}</td><td>${r.a.join(', ')||'-'}</td></tr>`).join('')+'</table>'}
+run();
+</script></body></html>

@@ -1,0 +1,6 @@
+[
+ {"symbol":"ALPHA","liquidity_usd":850000,"volume_24h_usd":420000,"age_days":400,"top10_holder_pct":22,"volatility_7d_pct":12},
+ {"symbol":"BRAVO","liquidity_usd":60000,"volume_24h_usd":9000,"age_days":45,"top10_holder_pct":48,"volatility_7d_pct":38},
+ {"symbol":"CHARLIE","liquidity_usd":4000,"volume_24h_usd":300,"age_days":3,"top10_holder_pct":81,"volatility_7d_pct":95},
+ {"symbol":"DELTA","liquidity_usd":250000,"volume_24h_usd":180000,"age_days":200,"top10_holder_pct":31,"volatility_7d_pct":20}
+]

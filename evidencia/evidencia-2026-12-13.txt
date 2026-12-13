@@ -1,0 +1,48 @@
+Long Tail evidencia 2026-12-13
+.........error: [Errno 2] No such file or directory: '/nope.json'
+..
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK
+[
+  {
+    "symbol": "ALPHA",
+    "score": 100.0,
+    "class": "HEALTHY",
+    "alerts": [],
+    "mode": "paper"
+  },
+  {
+    "symbol": "DELTA",
+    "score": 77.0,
+    "class": "HEALTHY",
+    "alerts": [],
+    "mode": "paper"
+  },
+  {
+    "symbol": "BRAVO",
+    "score": 42.0,
+    "class": "WATCH",
+    "alerts": [],
+    "mode": "paper"
+  },
+  {
+    "symbol": "CHARLIE",
+    "score": 12.0,
+    "class": "HIGH_RISK",
+    "alerts": [
+      "low_liquidity",
+      "holder_concentration",
+      "very_new_token",
+      "extreme_volatility"
+    ],
+    "mode": "paper"
+  }
+]
+--- demo
+ALPHA    score=100.0 HEALTHY   alerts=-
+DELTA    score= 77.0 HEALTHY   alerts=-
+BRAVO    score= 42.0 WATCH     alerts=-
+CHARLIE  score= 12.0 HIGH_RISK alerts=low_liquidity,holder_concentration,very_new_token,extreme_volatility
+Paper mode: sample data only, no trades, no API calls.

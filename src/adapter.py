@@ -7,7 +7,10 @@ the provider response shape is confirmed against the live docs. Mapping
 is fail-closed: any missing/invalid field raises ValueError instead of
 inventing a value.
 """
-from scanner import validate_token
+try:
+    from .scanner import validate_token
+except ImportError:  # direct script / tests adjusting sys.path
+    from scanner import validate_token
 
 def from_coingecko(market, *, age_days, top10_holder_pct, volatility_7d_pct):
     """market: dict with symbol, liquidity_usd (or total_volume proxy is

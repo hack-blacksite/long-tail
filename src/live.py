@@ -18,7 +18,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from adapter import from_coingecko
+try:
+    from .adapter import from_coingecko
+except ImportError:  # direct script / tests adjusting sys.path
+    from adapter import from_coingecko
 
 DEFAULT_BASE = "https://api.coingecko.com/api/v3"
 
